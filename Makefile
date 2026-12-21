@@ -1,6 +1,12 @@
-EE_BIN = cs16.elf
+EE_BIN = main.elf
 EE_OBJS = main.o
-EE_LIBS = -lgskit -ldmakit -lpad -lm
+
+GSKIT ?= $(PS2DEV)/gsKit
+
+EE_CFLAGS += -O2 -Wall
+EE_INCS += -I$(GSKIT)/include
+EE_LDFLAGS += -L$(GSKIT)/lib
+EE_LIBS = -lgskit -ldmakit -lpad -lpatches -lm -lc -lkernel
 
 all: $(EE_BIN)
 
